@@ -212,6 +212,58 @@ def snapshots(out: Path, clip: dict, video: Path, tracking: pd.DataFrame, gt: pd
     print(f"snapshots -> {out}/snapshots/sensors_vs_detections_frame*.jpg")
 
 
+def topdown_comparison(out: Path, merged_dir: Path, meta: dict, gt: pd.DataFrame, fps: float, n: int = 3) -> None:
+    """For a merged output: each source camera and the merged result on a top-down pitch, with the sensor
+    positions as rings, for n frames spread over the clip. Shows what each camera adds to the merge."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Circle, Rectangle
+
+    views = {f"camera {Path(s).name.split('_')[2]}": Path(s) for s in meta.get("sources", [])}
+    views["merged"] = merged_dir
+    tables = {k: pd.read_parquet(v / "tracking.parquet") for k, v in views.items()}
+    metas = {k: json.loads((v / "meta.json").read_text()) for k, v in views.items()}
+    n_frames = int(tables["merged"].frame.max()) + 1
+
+    def pitch(ax):
+        ax.add_patch(Rectangle((0, 0), L, W, fill=False, lw=1))
+        ax.plot([L / 2, L / 2], [0, W], "k", lw=0.8)
+        ax.add_patch(Circle((L / 2, W / 2), 9.15, fill=False, lw=0.8))
+        for x0 in (0, L - 16.5):
+            ax.add_patch(Rectangle((x0, 13.84), 16.5, 40.32, fill=False, lw=0.8))
+        ax.set_xlim(-3, L + 3); ax.set_ylim(W + 3, -3); ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
+
+    out.mkdir(exist_ok=True)
+    folder = out / "snapshots"
+    folder.mkdir(exist_ok=True)
+    for f in np.linspace(0, n_frames - 1, n + 2, dtype=int)[1:-1]:
+        g = gt[gt.frame == f]
+        cols = 2
+        rows = int(np.ceil(len(views) / cols))
+        fig, axes = plt.subplots(rows, cols, figsize=(16, 5.5 * rows))
+        for ax, (name, t) in zip(np.ravel(axes), tables.items()):
+            pitch(ax)
+            p = t[(t.frame == f) & (t.cls != "ball")]
+            colours = metas[name]["team_colours_bgr"]
+            home = int(max(colours, key=lambda k: sum(colours[k])))   # lighter kit = Tromsø
+            for r in p.itertuples():
+                c = "gold" if r.cls == "referee" else {home: "tab:orange", 1 - home: "navy"}.get(int(r.team), "grey")
+                ax.scatter(r.x_m, r.y_m, s=60, c=c, edgecolors="k", zorder=3)
+            ax.scatter(g.gx, g.gy, s=320, facecolors="none", edgecolors="limegreen", lw=2.5, zorder=4)
+            found = sum(bool((np.hypot(p.x_m - x, p.y_m - y) < TRACKING_GATE).any()) for x, y in zip(g.gx, g.gy))
+            ax.set_title(f"{name}: {len(p)} detections, {found}/{len(g)} sensor players with a detection "
+                         f"within {TRACKING_GATE:.0f} m", fontsize=11)
+        for ax in np.ravel(axes)[len(views):]:
+            ax.axis("off")
+        fig.suptitle(f"frame {f} (t = {f / fps:.1f} s): green rings = Tromsø sensor positions, "
+                     f"dots = detections (orange Tromsø, navy Strømsgodset, gold referee)", fontsize=13)
+        plt.tight_layout()
+        plt.savefig(folder / f"per_camera_vs_merged_frame{f}.png", dpi=80)
+        plt.close(fig)
+    print(f"top-down comparisons -> {folder}/per_camera_vs_merged_frame*.png")
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("out_dirs", nargs="+", type=Path)
@@ -270,6 +322,8 @@ def main() -> None:
         save(d / "evaluation", "", s, players, matches)
         if args.snapshots and cam != "merged":   # a merged table is not tied to one camera image
             snapshots(d / "evaluation", clip, Path(meta["video"]), tracking, gt, meta["team_colours_bgr"])
+        if args.snapshots and cam == "merged":    # instead: each camera and the merge on a top-down pitch
+            topdown_comparison(d / "evaluation", d, meta, gt, fps)
         results[cam] = s
 
     if args.merge:

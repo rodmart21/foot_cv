@@ -8,8 +8,26 @@ wheels/
 
 # Virtual environments
 .venv
-data/
+
+# macOS
+.DS_Store
+
+# Heavy, local only (see README.md for how to get them back)
 models/
-outputs/
-*.mp4
 *.pt
+*.mp4
+*.pkl
+
+# data/ and outputs/ are local, except the small files that are hard or slow to rebuild.
+# "/x/**" + "!/x/**/" ignores every file but keeps folders visible, so single files can be re-included.
+/data/**
+!/data/**/
+!/data/raw/alfheim/*.calibration.json
+!/data/raw/alfheim/*_*s_*s.json
+
+/outputs/**
+!/outputs/**/
+!/outputs/tromso_600s/metrics_log.csv
+!/outputs/tromso_600s/*/merge_report.json
+!/outputs/tromso_600s/*/evaluation/summary.json
+!/outputs/article/*

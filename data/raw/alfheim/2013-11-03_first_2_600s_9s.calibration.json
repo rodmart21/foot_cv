@@ -1,0 +1,217 @@
+{
+  "video": "data/raw/alfheim/2013-11-03_first_2_600s_9s.mp4",
+  "frame": 0,
+  "pitch": {
+    "length": 105.0,
+    "width": 68.0
+  },
+  "image_size": [
+    1280,
+    960
+  ],
+  "k1": -0.225,
+  "points": [
+    {
+      "name": "centre circle x halfway line (near)",
+      "pixel": [
+        25.0,
+        424.0
+      ],
+      "pitch": [
+        52.5,
+        43.15
+      ],
+      "error_m": 0.5199999809265137,
+      "leave_one_out_m": 0.94
+    },
+    {
+      "name": "halfway line x near touchline",
+      "pixel": [
+        404.0,
+        905.0
+      ],
+      "pitch": [
+        52.5,
+        68.0
+      ],
+      "error_m": 0.5199999809265137,
+      "leave_one_out_m": 1.17
+    },
+    {
+      "name": "centre circle, rightmost point",
+      "pixel": [
+        212.0,
+        319.0
+      ],
+      "pitch": [
+        61.65,
+        34.0
+      ],
+      "error_m": 0.07000000029802322,
+      "leave_one_out_m": 0.1
+    },
+    {
+      "name": "right corner (far)",
+      "pixel": [
+        514.0,
+        179.0
+      ],
+      "pitch": [
+        105.0,
+        0
+      ],
+      "error_m": 0.20000000298023224,
+      "leave_one_out_m": 0.41
+    },
+    {
+      "name": "right penalty box on goal line (far)",
+      "pixel": [
+        600.0,
+        188.0
+      ],
+      "pitch": [
+        105.0,
+        13.84
+      ],
+      "error_m": 0.5099999904632568,
+      "leave_one_out_m": 0.65
+    },
+    {
+      "name": "right goal box on goal line (far)",
+      "pixel": [
+        682.0,
+        195.0
+      ],
+      "pitch": [
+        105.0,
+        24.84
+      ],
+      "error_m": 0.7400000095367432,
+      "leave_one_out_m": 0.9
+    },
+    {
+      "name": "right goal box on goal line (near)",
+      "pixel": [
+        862.0,
+        217.0
+      ],
+      "pitch": [
+        105.0,
+        43.16
+      ],
+      "error_m": 0.2199999988079071,
+      "leave_one_out_m": 0.26
+    },
+    {
+      "name": "right penalty box on goal line (near)",
+      "pixel": [
+        1010.0,
+        236.0
+      ],
+      "pitch": [
+        105.0,
+        54.16
+      ],
+      "error_m": 0.11999999731779099,
+      "leave_one_out_m": 0.15
+    },
+    {
+      "name": "right corner (near)",
+      "pixel": [
+        1255.0,
+        273.0
+      ],
+      "pitch": [
+        105.0,
+        68.0
+      ],
+      "error_m": 0.4399999976158142,
+      "leave_one_out_m": 0.7
+    },
+    {
+      "name": "right goal box front corner (far)",
+      "pixel": [
+        641.0,
+        204.0
+      ],
+      "pitch": [
+        99.5,
+        24.84
+      ],
+      "error_m": 0.44999998807907104,
+      "leave_one_out_m": 0.51
+    },
+    {
+      "name": "right goal box front corner (near)",
+      "pixel": [
+        821.0,
+        226.0
+      ],
+      "pitch": [
+        99.5,
+        43.16
+      ],
+      "error_m": 0.3799999952316284,
+      "leave_one_out_m": 0.43
+    },
+    {
+      "name": "right penalty spot",
+      "pixel": [
+        674.0,
+        222.0
+      ],
+      "pitch": [
+        94.0,
+        34.0
+      ],
+      "error_m": 0.550000011920929,
+      "leave_one_out_m": 0.62
+    },
+    {
+      "name": "right penalty box front corner (far)",
+      "pixel": [
+        457.0,
+        210.0
+      ],
+      "pitch": [
+        88.5,
+        13.84
+      ],
+      "error_m": 0.4699999988079071,
+      "leave_one_out_m": 0.66
+    },
+    {
+      "name": "right penalty box front corner (near)",
+      "pixel": [
+        879.0,
+        281.0
+      ],
+      "pitch": [
+        88.5,
+        54.16
+      ],
+      "error_m": 0.5400000214576721,
+      "leave_one_out_m": 0.69
+    }
+  ],
+  "mean_error_m": 0.4092857124550002,
+  "mean_leave_one_out_m": 0.585,
+  "warning": null,
+  "homography": [
+    [
+      -0.10861355311354594,
+      -0.5302663509678126,
+      27.391028618590518
+    ],
+    [
+      -0.11241752970994502,
+      -0.8875539211491869,
+      212.6891775277224
+    ],
+    [
+      -0.00036237394271024606,
+      -0.011261640235342504,
+      1.0
+    ]
+  ]
+}

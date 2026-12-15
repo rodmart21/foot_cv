@@ -1,0 +1,178 @@
+{
+  "video": "data/raw/alfheim/2013-11-03_first_1_600s_9s.mp4",
+  "frame": 0,
+  "pitch": {
+    "length": 105.0,
+    "width": 68.0
+  },
+  "image_size": [
+    1280,
+    960
+  ],
+  "k1": -0.07,
+  "points": [
+    {
+      "name": "halfway line x far touchline",
+      "pixel": [
+        638.0,
+        110.0
+      ],
+      "pitch": [
+        52.5,
+        0
+      ],
+      "error_m": 0.6299999952316284,
+      "leave_one_out_m": 0.96
+    },
+    {
+      "name": "centre circle x halfway line (far)",
+      "pixel": [
+        660.0,
+        164.0
+      ],
+      "pitch": [
+        52.5,
+        24.85
+      ],
+      "error_m": 0.8700000047683716,
+      "leave_one_out_m": 1.01
+    },
+    {
+      "name": "centre spot",
+      "pixel": [
+        677.0,
+        203.0
+      ],
+      "pitch": [
+        52.5,
+        34.0
+      ],
+      "error_m": 0.2199999988079071,
+      "leave_one_out_m": 0.26
+    },
+    {
+      "name": "centre circle x halfway line (near)",
+      "pixel": [
+        693.0,
+        253.0
+      ],
+      "pitch": [
+        52.5,
+        43.15
+      ],
+      "error_m": 0.28999999165534973,
+      "leave_one_out_m": 0.36
+    },
+    {
+      "name": "halfway line x near touchline",
+      "pixel": [
+        874.0,
+        779.0
+      ],
+      "pitch": [
+        52.5,
+        68.0
+      ],
+      "error_m": 0.23000000417232513,
+      "leave_one_out_m": 1.57
+    },
+    {
+      "name": "centre circle, leftmost point",
+      "pixel": [
+        488.0,
+        214.0
+      ],
+      "pitch": [
+        43.35,
+        34.0
+      ],
+      "error_m": 0.23000000417232513,
+      "leave_one_out_m": 0.26
+    },
+    {
+      "name": "centre circle, rightmost point",
+      "pixel": [
+        855.0,
+        191.0
+      ],
+      "pitch": [
+        61.65,
+        34.0
+      ],
+      "error_m": 0.3799999952316284,
+      "leave_one_out_m": 0.49
+    },
+    {
+      "name": "left corner (far)",
+      "pixel": [
+        24.0,
+        149.0
+      ],
+      "pitch": [
+        0.0,
+        0
+      ],
+      "error_m": 0.17000000178813934,
+      "leave_one_out_m": 0.6
+    },
+    {
+      "name": "left penalty box front corner (far)",
+      "pixel": [
+        142.0,
+        169.0
+      ],
+      "pitch": [
+        16.5,
+        13.84
+      ],
+      "error_m": 0.699999988079071,
+      "leave_one_out_m": 1.01
+    },
+    {
+      "name": "right corner (far)",
+      "pixel": [
+        1226.0,
+        86.0
+      ],
+      "pitch": [
+        105.0,
+        0
+      ],
+      "error_m": 0.20999999344348907,
+      "leave_one_out_m": 0.57
+    },
+    {
+      "name": "right penalty box front corner (far)",
+      "pixel": [
+        1139.0,
+        116.0
+      ],
+      "pitch": [
+        88.5,
+        13.84
+      ],
+      "error_m": 0.699999988079071,
+      "leave_one_out_m": 1.0
+    }
+  ],
+  "mean_error_m": 0.42090908776630054,
+  "mean_leave_one_out_m": 0.7354545454545455,
+  "warning": null,
+  "homography": [
+    [
+      -1.7774328609051862,
+      -6.3678963912111906,
+      925.7346254427871
+    ],
+    [
+      -0.5606208011058248,
+      -10.655824289476794,
+      1516.9055977895928
+    ],
+    [
+      -0.006181530487194228,
+      -0.13133996831886133,
+      1.0
+    ]
+  ]
+}

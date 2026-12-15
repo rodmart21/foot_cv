@@ -1,0 +1,21 @@
+{
+  "offset_s": 3.4,
+  "flip_x": false,
+  "flip_y": true,
+  "gt": "data/raw/alfheim/2013-11-03_tromso_stromsgodset_raw_first.csv",
+  "gt_players_per_frame": 10.0,
+  "found_within_2m": 0.668,
+  "found_within_2m_by_chance": 0.131,
+  "found_within_5m": 0.802,
+  "found_within_5m_by_chance": 0.407,
+  "found_within_9m": 0.874,
+  "found_within_9m_by_chance": 0.629,
+  "error_median_m": 1.23,
+  "error_p90_m": 3.52,
+  "home_team_label_correct": 0.869,
+  "main_id_share_median": 0.459,
+  "best_id_coverage_median": 0.34,
+  "ids_over_10pct_median": 2.0,
+  "fit_x": "x_det = 0.96*x +0.01*y +0.7",
+  "fit_y": "y_det = -0.01*x 0.99*y +0.9"
+}
