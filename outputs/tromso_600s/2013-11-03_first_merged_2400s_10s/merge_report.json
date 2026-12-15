@@ -1,0 +1,66 @@
+{
+  "cameras": [
+    "0",
+    "1",
+    "2"
+  ],
+  "reference_camera": "1",
+  "labels_flipped": {
+    "1": false,
+    "0": true,
+    "2": true
+  },
+  "team_alignment": {
+    "0-1": {
+      "pairs_with_team": 363,
+      "labels_swapped": true,
+      "agree_before_alignment": 0.011,
+      "agree_after_alignment": 0.989
+    },
+    "1-2": {
+      "pairs_with_team": 1429,
+      "labels_swapped": true,
+      "agree_before_alignment": 0.09,
+      "agree_after_alignment": 0.91
+    }
+  },
+  "same_camera_duplicates_removed": 19,
+  "goalkeepers": {
+    "goalkeepers": 5,
+    "left_goal_defended_by_team": 1,
+    "goalkeeper_rows_relabelled": 2
+  },
+  "duplicates_per_frame": {
+    "0-1": 1.26,
+    "1-2": 5.29
+  },
+  "median_gap_between_cameras_m": {
+    "0-1": 1.23,
+    "1-2": 0.84
+  },
+  "track_links": {
+    "candidates": 34,
+    "accepted": 24,
+    "rejected_by_cannot_link": 10
+  },
+  "track_ids_before": 123,
+  "track_ids_after": 99,
+  "team_disagreement_in_overlap_after_alignment": {
+    "0-1": 0.048,
+    "1-2": 0.086
+  },
+  "team_disagreement_in_overlap_after_resolve": {
+    "0-1": 0.021,
+    "1-2": 0.032
+  },
+  "rows_before": 8601,
+  "rows_after": 6049,
+  "people_per_frame_before": 29.0,
+  "people_per_frame_after": 20.0,
+  "track_joining": {
+    "max_gap_s": 2.0,
+    "pieces_before": 93,
+    "joins": 41,
+    "pieces_after": 52
+  }
+}

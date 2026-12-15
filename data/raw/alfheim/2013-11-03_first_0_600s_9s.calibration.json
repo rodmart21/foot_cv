@@ -1,0 +1,191 @@
+{
+  "video": "data/raw/alfheim/2013-11-03_first_0_600s_9s.mp4",
+  "frame": 0,
+  "pitch": {
+    "length": 105.0,
+    "width": 68.0
+  },
+  "image_size": [
+    1280,
+    960
+  ],
+  "k1": -0.24,
+  "points": [
+    {
+      "name": "centre circle, leftmost point",
+      "pixel": [
+        1237.0,
+        315.0
+      ],
+      "pitch": [
+        43.35,
+        34.0
+      ],
+      "error_m": 0.18000000715255737,
+      "leave_one_out_m": 1.97
+    },
+    {
+      "name": "left corner (far)",
+      "pixel": [
+        820.0,
+        159.0
+      ],
+      "pitch": [
+        0.0,
+        0
+      ],
+      "error_m": 0.5299999713897705,
+      "leave_one_out_m": 1.07
+    },
+    {
+      "name": "left penalty box on goal line (far)",
+      "pixel": [
+        739.0,
+        173.0
+      ],
+      "pitch": [
+        0.0,
+        13.84
+      ],
+      "error_m": 1.0299999713897705,
+      "leave_one_out_m": 1.32
+    },
+    {
+      "name": "left goal box on goal line (far)",
+      "pixel": [
+        651.0,
+        184.0
+      ],
+      "pitch": [
+        0.0,
+        24.84
+      ],
+      "error_m": 0.6899999976158142,
+      "leave_one_out_m": 0.85
+    },
+    {
+      "name": "left goal box on goal line (near)",
+      "pixel": [
+        469.0,
+        216.0
+      ],
+      "pitch": [
+        0.0,
+        43.16
+      ],
+      "error_m": 0.7300000190734863,
+      "leave_one_out_m": 0.9
+    },
+    {
+      "name": "left penalty box on goal line (near)",
+      "pixel": [
+        316.0,
+        248.0
+      ],
+      "pitch": [
+        0.0,
+        54.16
+      ],
+      "error_m": 0.1599999964237213,
+      "leave_one_out_m": 0.2
+    },
+    {
+      "name": "left corner (near)",
+      "pixel": [
+        51.0,
+        304.0
+      ],
+      "pitch": [
+        0.0,
+        68.0
+      ],
+      "error_m": 0.20000000298023224,
+      "leave_one_out_m": 0.61
+    },
+    {
+      "name": "left goal box front corner (far)",
+      "pixel": [
+        694.0,
+        192.0
+      ],
+      "pitch": [
+        5.5,
+        24.84
+      ],
+      "error_m": 0.8899999856948853,
+      "leave_one_out_m": 1.04
+    },
+    {
+      "name": "left goal box front corner (near)",
+      "pixel": [
+        517.0,
+        227.0
+      ],
+      "pitch": [
+        5.5,
+        43.16
+      ],
+      "error_m": 0.15000000596046448,
+      "leave_one_out_m": 0.17
+    },
+    {
+      "name": "left penalty spot",
+      "pixel": [
+        677.0,
+        215.0
+      ],
+      "pitch": [
+        11.0,
+        34.0
+      ],
+      "error_m": 0.28999999165534973,
+      "leave_one_out_m": 0.34
+    },
+    {
+      "name": "left penalty box front corner (far)",
+      "pixel": [
+        895.0,
+        189.0
+      ],
+      "pitch": [
+        16.5,
+        13.84
+      ],
+      "error_m": 0.44999998807907104,
+      "leave_one_out_m": 0.85
+    },
+    {
+      "name": "left penalty box front corner (near)",
+      "pixel": [
+        479.0,
+        300.0
+      ],
+      "pitch": [
+        16.5,
+        54.16
+      ],
+      "error_m": 0.8999999761581421,
+      "leave_one_out_m": 1.47
+    }
+  ],
+  "mean_error_m": 0.5166666594644388,
+  "mean_leave_one_out_m": 0.8991666666666668,
+  "warning": null,
+  "homography": [
+    [
+      -0.13144687704953223,
+      -0.7499682577111573,
+      221.9358055210404
+    ],
+    [
+      0.0921355596989177,
+      -1.1714696220468046,
+      103.21995902576283
+    ],
+    [
+      -0.00026370303211400173,
+      -0.015399147176635848,
+      1.0
+    ]
+  ]
+}
