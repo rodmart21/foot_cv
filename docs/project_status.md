@@ -1,6 +1,6 @@
 # foot_cv: project status and history
 
-*Last updated: 2026-11-23*
+*Last updated: 2026-12-15*
 
 ## What this project is
 
@@ -19,9 +19,11 @@ Design choices:
 | Team labels | ✅ Good | 97% of home players correct; ~2 opponents per frame still mislabelled |
 | Tracking continuity (player IDs) | ⚠️ Weakest part | Main ID covers 66% of a player's time (target 75%) |
 | Ball | ❌ Not reliable yet, not checked against ground truth | Detected in ~30–95% of frames depending on clip |
-| Validation on more clips | ⏳ Running | Minutes 3, 25, 40 with all 3 cameras, before/after comparison |
+| Validation on more clips | ✅ Done | Gains hold on minutes 3, 25, 40 for IDs and team labels; minute 40 stays weak (43% within 2 m) |
+| Write-up | ✅ Published | [Will computer vision work on your camera?](https://thesportoverthinkers.substack.com/p/will-computer-vision-work-on-your) |
 
-Code: branch `final_tracking` (pushed); a PR into `master` is pending.
+Code: branch `final_tracking` (pushed); a PR into `master` is pending. What is in git, what is local only and how to
+recover every file: [README.md](../README.md).
 
 ## How the pipeline works
 
@@ -58,8 +60,9 @@ then, for multi-camera setups:
 | `scripts/log_metrics.py` | Append a run's key metrics to `outputs/tromso_600s/metrics_log.csv` |
 | `scripts/download_alfheim.py` | Download any time window of an Alfheim match, any camera |
 | `scripts/make_clip.py` | Cut a clip from a longer video |
+| `scripts/article/` | Render the before/after clips of the write-up |
 
-`data/` (videos, models, sensor files) and `outputs/` (results) are **not in git**; they live on the machine that runs the pipeline.
+Videos, models, sensor files and full outputs are **not in git**; they live on the machine that runs the pipeline. Git keeps only the small files that are hard to rebuild: the hand calibrations, the clips' timing sidecars, the evaluation summaries and merge reports, `metrics_log.csv` and the article media. See [README.md](../README.md) for how to recover everything else.
 
 ## How to run (Alfheim example)
 
@@ -163,9 +166,31 @@ Tested and rejected for team colours: grey-world white balance against the green
 | Main-ID share | 55.6% | 54.6% | 56.6% | 56.6% | 65.9% | ≥ 75% |
 | Best-ID coverage (ceiling ~73%) | – | – | – | – | 46.7% | – |
 
-### Phase 9: validation on more clips (in progress)
+### Phase 9: validation on more clips
 
-The gains above were measured on one 9-second clip. The current run adds camera 2 to the minute 3, 25 and 40 clips and compares the code before batches A–D (commit `2da76e9`) with the current code on each clip. Results will be logged in `outputs/tromso_600s/metrics_log.csv` as `before A-D (<clip>)` and `after A-D (<clip>)`.
+The gains above were measured on one 9-second clip. We added camera 2 to the minute 3, 25 and 40 clips and compared the code before batches A–D (commit `2da76e9`) with the current code on each clip (rows `before A-D (<clip>)` / `after A-D (<clip>)` in `outputs/tromso_600s/metrics_log.csv`). Merged, before → after:
+
+| Metric | Minute 3 | Minute 25 | Minute 40 |
+| --- | --- | --- | --- |
+| Found within 2 m (chance) | 72.2 → 72.3% (18%) | 78.6 → 78.0% (13%) | 43.6 → 42.6% (26%) |
+| Team correct | 88.2 → 92.7% | 92.5 → 92.3% | 72.9 → 76.5% |
+| Main-ID share | 74.8 → 83.6% | 49.4 → 55.0% | 63.2 → 74.2% |
+| Wrong home labels per frame | 3.14 → 2.21 | 2.20 → 1.59 | 2.66 → 3.15 |
+
+- **Held up:** fewer duplicates everywhere, longer IDs on every clip, better team labels on minutes 3 and 40. Position accuracy is unchanged, as expected: no batch touched the detector.
+- **Regressions:** minute 25 best-ID coverage 45.3 → 41.2%; minute 40 wrong home labels 2.66 → 3.15.
+- **Minute 40 is weak overall:** play is packed along the far touchline, furthest from the cameras and on the seam between cameras 1 and 2.
+- **Best single camera:** camera 1 at minute 3 (67% within 2 m against all 10 sensors, main ID 80%). Single cameras score low on this metric when they only see part of the pitch.
+
+### Phase 10: write-up
+
+Published on The Sport Overthinkers: [Will computer vision work on your camera?](https://thesportoverthinkers.substack.com/p/will-computer-vision-work-on-your). Media in `outputs/article/`; the before/after clips are rebuilt by `scripts/article/before_clip.py` and `after_clip.py`. Headline comparison, same minute (10) against the sensors:
+
+| | Before: panorama + off-the-shelf models | After: 3 cameras, hand calibration + fixes |
+| --- | --- | --- |
+| Found within 2 m | 11% (chance 5%) | 73% (chance 15%) |
+| Median position error | 5.2 m | 1.6 m |
+| Team correct | 71% | 97% |
 
 ## Lessons learned
 
@@ -187,7 +212,7 @@ The gains above were measured on one 9-second clip. The current run adds camera 
 
 ## Next steps
 
-1. **Finish the validation** on minutes 3, 25 and 40 and confirm the batch gains hold.
+1. **Look into the validation regressions** (minute 25 best-ID coverage, minute 40 wrong home labels).
 2. **Appearance-aware tracking** (e.g. BoT-SORT with re-identification) to reduce ID swaps, now the biggest gap.
 3. **Decide on detector fine-tuning** (~200 labelled Alfheim frames) if misses and swaps stay high. It addresses missed players, remaining duplicates and the light kit at night.
 4. Optional: **learned appearance features for team labels** (e.g. SigLIP) if the remaining ~2 mislabelled opponents per frame matter.

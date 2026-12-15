@@ -52,3 +52,23 @@ done
 
 The calibrations were clicked on the minute-10 clip, but the cameras never move, so they are valid for every
 clip of the match. Article media: `scripts/article/before_clip.py` and `scripts/article/after_clip.py`.
+
+## Recovering local files
+
+Everything outside git, and how to get it back if it is lost:
+
+| File(s) | How to recover |
+|---|---|
+| `models/*.pt` | Roboflow [sports repository](https://github.com/roboflow/sports) setup script (see Setup above). |
+| `data/raw/alfheim/*.mp4`, sensor CSV | `download_alfheim.py` commands above. |
+| `data/raw/alfheim/chunks/` (download cache, deleted to save 2.1 GB) | Re-created automatically by `download_alfheim.py`; not needed once the clips exist. |
+| `data/raw/alfheim/2013-11-03_first_panorama_600s_600s.mp4` (10-minute panorama, deleted, 551 MB) | `download_alfheim.py --start 600 --duration 600` (panorama is the default camera). |
+| `data/raw/0bfacc_0.mp4` (Bundesliga broadcast sample) | Downloaded by the same Roboflow sports setup script as the models. |
+| `data/clips/stuttgart_10s.mp4` | `scripts/make_clip.py data/raw/0bfacc_0.mp4 data/clips/stuttgart_10s.mp4 --duration 10` |
+| `data/raw/veo_automatic_cam/ryfc_veo_full.mp4` (full youth match, 2 GB) | **Not recoverable from this repo**: our own recording, kept locally only. Back it up somewhere else. |
+| `data/clips/veo_youth_2min.mp4` | `scripts/make_clip.py` from the full youth match (`--duration 120`); the original start time was not recorded, so a re-cut may be a different 2 minutes. |
+| `outputs/tromso_600s/*/` (tracking, caches, annotated videos) | Re-run the pipeline, merge and evaluation commands above. Panorama run: `run_pipeline.py data/raw/alfheim/2013-11-03_first_panorama_600s_9s.mp4 --out outputs/tromso_600s/2013-11-03_first_panorama_600s_9s` |
+| `outputs/veo_youth_2min/`, `outputs/stuttgart_10s/` | `run_pipeline.py` on the matching clip in `data/clips/`. |
+
+Deleted for good: `outputs/batch_a.log` and `outputs/validation.log` (console output of past runs; their numbers
+are in `outputs/tromso_600s/metrics_log.csv` and `docs/project_status.md`).
